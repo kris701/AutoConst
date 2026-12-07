@@ -35,7 +35,7 @@ namespace AutoConst.Producers
 				var name = nameMatch.Groups[1].Value.Replace("\r", "").Replace("\n", "").Trim();
 
 				sb.AppendLine("// This document is auto generated!");
-				sb.AppendLine($"public class {name} = {{");
+				sb.AppendLine($"public class {name} {{");
 
 				var matches = _constRegex.Matches(text);
 				foreach (Match match in matches)
@@ -75,7 +75,7 @@ namespace AutoConst.Producers
 			{
 				var sb = new StringBuilder();
 				sb.AppendLine("// This document is auto generated!");
-				sb.AppendLine($"public class {key} = {{");
+				sb.AppendLine($"public class {key} {{");
 
 				foreach (var file in classDict[key])
 				{
