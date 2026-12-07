@@ -22,7 +22,7 @@ namespace Something
 	public static class ImportantStatics
 	{
 		public const string SomeStatic1 = "abc";
-		public const string SomeStatic2 = 1111;
+		public const int SomeStatic2 = 1111;
 	}
 }
 
@@ -41,6 +41,7 @@ export const ImportantStatics = {
 
 The currently available producers are:
 * `TypeScriptProducer`, to make TS code
+* `CSharpProducer`, to make CS code
 
 You can also use the flag `-m` to "merge" several const files that has the same class name into a single output file.
 This is useful if you need to have some sort of common reference table on the output side.

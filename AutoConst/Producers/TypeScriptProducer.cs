@@ -1,8 +1,6 @@
 ﻿using AutoConst.Models;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace AutoConst.Producers
 {
@@ -73,13 +71,13 @@ namespace AutoConst.Producers
 					classDict.Add(name, new List<string>() { file });
 			}
 
-			foreach(var key in classDict.Keys)
+			foreach (var key in classDict.Keys)
 			{
 				var sb = new StringBuilder();
 				sb.AppendLine("// This document is auto generated!");
 				sb.AppendLine($"export const {key} = {{");
 
-				foreach(var file in classDict[key])
+				foreach (var file in classDict[key])
 				{
 					var text = File.ReadAllText(file);
 					var matches = _constRegex.Matches(text);
