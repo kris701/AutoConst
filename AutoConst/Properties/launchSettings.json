@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "AutoConst": {
+      "commandName": "Project",
+      "commandLineArgs": "-w C:\\Users\\Kristian\\OneDrive\\Programming\\_GitHub_\\CargoWiseReplicationAPITableGenerator -t **.cs -p CSharpProducer"
+    }
+  }
+}

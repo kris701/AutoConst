@@ -1,6 +1,8 @@
 ﻿using AutoConst.Producers;
 using CommandLine;
 using CommandLine.Text;
+using Microsoft.Extensions.FileSystemGlobbing;
+using Microsoft.Extensions.FileSystemGlobbing.Abstractions;
 using ToolsSharp;
 
 namespace AutoConst
@@ -20,14 +22,13 @@ namespace AutoConst
 			opts.OutPath = DirectoryHelper.RootPath(opts.OutPath);
 
 			ConsoleHelpers.WriteColor("Finding cs files...", ConsoleColor.Blue);
-			var files = new List<string>();
-			foreach (var target in opts.TargetPath)
-			{
-				if (target.EndsWith(".cs"))
-					files.Add(target);
-				else
-					files.AddRange(Directory.GetFiles(target, "*.cs", SearchOption.AllDirectories));
-			}
+			Matcher matcher = new();
+			matcher.AddIncludePatterns(opts.TargetPaths);
+			PatternMatchingResult result = matcher.Execute(
+				new DirectoryInfoWrapper(
+					new DirectoryInfo(opts.WorkingDirectory)));
+
+			var files = result.Files.Select(x => Path.Combine(opts.WorkingDirectory, x.Path)).ToList();
 			ConsoleHelpers.WriteColor($"\tA total of {files.Count} cs files found.", ConsoleColor.Blue);
 			ConsoleHelpers.WriteLineColor("Done!", ConsoleColor.Green);
 
