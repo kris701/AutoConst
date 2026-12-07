@@ -2,7 +2,7 @@
     <img src="https://github.com/user-attachments/assets/76e8dfc8-cfce-4c97-b280-6b4a681a478d" width="200" height="200" />
 </p>
 
-[![Build and Publish](https://github.com/kris701/AutoConst/actions/workflows/dotnet-desktop.yml/badge.svg)](https://github.com/kris701/AutoConst/actions/workflows/dotnet-desktop.yml)
+[![Build and Publish](https://github.com/kris701/AutoConst/actions/workflows/dotnet.yml/badge.svg)](https://github.com/kris701/AutoConst/actions/workflows/dotnet.yml)
 ![Nuget](https://img.shields.io/nuget/v/AutoConst)
 ![Nuget](https://img.shields.io/nuget/dt/AutoConst)
 ![GitHub last commit (branch)](https://img.shields.io/github/last-commit/kris701/AutoConst/main)
