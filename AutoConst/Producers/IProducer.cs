@@ -1,4 +1,5 @@
 ﻿using AutoConst.Models;
+using AutoConst.Models.Parser;
 
 namespace AutoConst.Producers
 {
@@ -6,6 +7,6 @@ namespace AutoConst.Producers
 	{
 		public string Name { get; }
 		public string Extension { get; }
-		public List<ResultFile> Produce(List<string> files, bool merge);
+		public List<ResultFile> Produce(List<ParsedBranch> items);
 	}
 }

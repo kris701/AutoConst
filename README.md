@@ -25,7 +25,6 @@ namespace Something
 		public const int SomeStatic2 = 1111;
 	}
 }
-
 ```
 
 `autoconst -t example.cs -p TypeScriptProducer`
@@ -43,7 +42,43 @@ The currently available producers are:
 * `TypeScriptProducer`, to make TS code
 * `CSharpProducer`, to make CS code
 
-You can also use the flag `-m` to "merge" several const files that has the same class name into a single output file.
-This is useful if you need to have some sort of common reference table on the output side.
+You can give it multiple files, and it will merge sections and subclasses that has the same name.
+So if you where to give it these two files:
+```csharp
+namespace Something
+{
+	public static class Root
+	{
+		public const string SomeStatic1 = "abc";
+		public const int SomeStatic2 = 1111;
+	}
+}
+```
+and
+```csharp
+namespace Something
+{
+	public static class Root
+	{
+		public const string Important = "abc";
+		public static class SubSection
+		{
+			public const string Important2 = "123";
+		}
+	}
+}
+```
+And using the typescript producer, it would result in:
+```ts
+// This document is auto generated!
+export const Root = {
+	SomeStatic1: "abc",
+	SomeStatic2: 1111,
+	Important: "abc",
+	SubSection: {
+		Important2: "123",
+	}
+}
+```
 
 This package is available as a tool on the [NuGet Package Manager](https://www.nuget.org/packages/AutoConst/), so you can install it by writing `dotnet tool install AutoConst` in a terminal.

@@ -13,7 +13,5 @@ namespace AutoConst
 		public string WorkingDirectory { get; set; } = ".";
 		[Option('o', "output", Required = false, HelpText = "Path to output resulting files to.", Default = ".")]
 		public string OutPath { get; set; } = ".";
-		[Option('m', "merge", Required = false, HelpText = "If const files of the same class name should be merged together.", Default = false)]
-		public bool Merge { get; set; } = false;
 	}
 }
