@@ -8,8 +8,8 @@ namespace AutoConst.Tests.Producers
 	public class TypeScriptProducerTests
 	{
 		[TestMethod]
-		[DataRow("TestFiles/expected1.ts", "TestFiles/testinput1.cs_")]
-		[DataRow("TestFiles/expected2.ts", "TestFiles/testinput1.cs_", "TestFiles/testinput2.cs_")]
+		[DataRow("TestFiles/Producers/expected1.ts", "TestFiles/Producers/testinput1.cs")]
+		[DataRow("TestFiles/Producers/expected2.ts", "TestFiles/Producers/testinput1.cs", "TestFiles/Producers/testinput2.cs")]
 		public void Can_Convert(string expectedFile, params string[] inputFiles)
 		{
 			// ARRANGE

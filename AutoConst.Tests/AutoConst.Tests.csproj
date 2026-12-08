@@ -8,15 +8,47 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="TestFiles\expected1.cs" />
-    <Compile Remove="TestFiles\expected2.cs" />
+    <Compile Remove="TestFiles\Parsers\expected1.cs" />
+    <Compile Remove="TestFiles\Parsers\expected2.cs" />
+    <Compile Remove="TestFiles\Parsers\input1.cs" />
+    <Compile Remove="TestFiles\Parsers\input2.cs" />
+    <Compile Remove="TestFiles\Parsers\input3.cs" />
+    <Compile Remove="TestFiles\Parsers\input4.cs" />
+    <Compile Remove="TestFiles\Producers\testinput1.cs" />
+	  <Compile Remove="TestFiles\Producers\testinput2.cs" />
+	  <Compile Remove="TestFiles\Producers\expected1.cs" />
+	  <Compile Remove="TestFiles\Producers\expected2.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="TestFiles\expected2.cs">
+    <None Include="TestFiles\Parsers\expected2.cs">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="TestFiles\expected1.cs">
+    <None Include="TestFiles\Parsers\expected1.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="TestFiles\Parsers\input4.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="TestFiles\Parsers\input3.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="TestFiles\Parsers\input1.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="TestFiles\Parsers\input2.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="TestFiles\Producers\expected2.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="TestFiles\Producers\expected1.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="TestFiles\Producers\testinput1.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="TestFiles\Producers\testinput2.cs">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
@@ -35,16 +67,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="TestFiles\expected2.ts">
+    <None Update="TestFiles\Producers\expected2.ts">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="TestFiles\expected1.ts">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="TestFiles\testinput2.cs_">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="TestFiles\testinput1.cs_">
+    <None Update="TestFiles\Producers\expected1.ts">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

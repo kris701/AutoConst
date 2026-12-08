@@ -1,4 +1,5 @@
 ﻿using AutoConst.Models.Parser;
+using Microsoft.Graph.Models;
 
 namespace AutoConst.Parsers
 {
@@ -21,15 +22,37 @@ namespace AutoConst.Parsers
 				if (node is ParsedBranch toMerge)
 				{
 					var existingRoot = roots.FirstOrDefault(x => x is ParsedBranch && x.Name == node.Name);
-					if (existingRoot != null && existingRoot is ParsedBranch branch)
-						branch.Items.AddRange(toMerge.Items);
+					if (existingRoot != null && existingRoot is ParsedBranch)
+					{
+						MergeBranches(existingRoot, toMerge);
+					}
 					else
+					{
+						toMerge.Items = toMerge.Items.OrderBy(x => x is ParsedBranch).ToList();
 						roots.Add(toMerge);
+					}
 				}
 				else
 					throw new Exception("Root nodes must be a static class!");
 			}
 			return roots;
+		}
+
+		private void MergeBranches(ParsedBranch root, ParsedBranch toMerge)
+		{
+			foreach (var item in toMerge.Items)
+			{
+				if (item is ParsedBranch subToMerge)
+				{
+					var existingRoot = root.Items.FirstOrDefault(x => x is ParsedBranch && x.Name == subToMerge.Name);
+					if (existingRoot != null && existingRoot is ParsedBranch branch)
+					{
+						MergeBranches(branch, subToMerge);
+					}
+				}
+				else if (item is ParsedLeaf)
+					root.Items.Insert(0, item);
+			}
 		}
 	}
 }
