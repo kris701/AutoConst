@@ -43,7 +43,8 @@ namespace AutoConst.Producers
 		{
 			var sb = new StringBuilder();
 
-			sb.AppendLine($"{new string('\t', indent)}public static class {item.Name} {{");
+			sb.AppendLine($"{new string('\t', indent)}public static class {item.Name}");
+			sb.AppendLine($"{new string('\t', indent)}{{");
 			foreach (var child in item.Items)
 			{
 				if (child is ParsedBranch branch)

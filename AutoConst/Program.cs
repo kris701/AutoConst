@@ -47,24 +47,11 @@ namespace AutoConst
 
 			ConsoleHelpers.WriteColor("Parsing files...", ConsoleColor.Blue);
 			var parser = new CSharpConstParser();
-			var roots = new List<ParsedBranch>();
+			var nodes = new List<IParsedItem>();
 			foreach (var file in constFiles)
-			{
-				var newNodes = parser.ParseFile(file);
-				foreach (var node in newNodes)
-				{
-					if (node is ParsedBranch toMerge)
-					{
-						var existingRoot = roots.FirstOrDefault(x => x is ParsedBranch && x.Name == node.Name);
-						if (existingRoot != null && existingRoot is ParsedBranch branch)
-							branch.Items.AddRange(toMerge.Items);
-						else
-							roots.Add(toMerge);
-					}
-					else
-						throw new Exception("Root nodes must be a static class!");
-				}
-			}
+				nodes.AddRange(parser.ParseFile(file));
+			var merger = new ParsedItemMerger();
+			var roots = merger.MergeFromRoots(nodes);
 			ConsoleHelpers.WriteLineColor("Done!", ConsoleColor.Green);
 
 			ConsoleHelpers.WriteLineColor($"A total of {opts.Producers.Count()} producers to run.", ConsoleColor.Blue);

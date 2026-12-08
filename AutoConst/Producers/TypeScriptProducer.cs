@@ -46,13 +46,13 @@ namespace AutoConst.Producers
 			if (indent == 0)
 				sb.AppendLine($"{new string('\t', indent)}export const {item.Name} = {{");
 			else
-				sb.AppendLine($"{new string('\t', indent)}{item.Name} : {{");
+				sb.AppendLine($"{new string('\t', indent)}{item.Name}: {{");
 			foreach (var child in item.Items)
 			{
 				if (child is ParsedBranch branch)
 					sb.AppendLine($"{GenerateBlock(branch, indent + 1)}");
 				else if (child is ParsedLeaf leaf)
-					sb.AppendLine($"{new string('\t', indent + 1)}{leaf.Name} : {leaf.Value},");
+					sb.AppendLine($"{new string('\t', indent + 1)}{leaf.Name}: {leaf.Value},");
 			}
 			if (indent == 0)
 				sb.AppendLine($"{new string('\t', indent)}}}");

@@ -18,3 +18,4 @@ export const PermissionsTable = {
 	HelpDesk_Statistics_Read: "helpdesk.statistics.read",
 	Other: 1234,
 }
+

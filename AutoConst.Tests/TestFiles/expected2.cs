@@ -1,5 +1,6 @@
 // This document is auto generated!
-public class PermissionsTable {
+public static class PermissionsTable
+{
 	public const string HelpDesk_Tickets_Read = "helpdesk.tickets.read";
 	public const string HelpDesk_Tickets_Write = "helpdesk.tickets.write";
 	public const string HelpDesk_Tickets_All_Read = "helpdesk.tickets.all.read";
@@ -18,3 +19,4 @@ public class PermissionsTable {
 	public const string HelpDesk_Statistics_Read = "helpdesk.statistics.read";
 	public const int Other = 1234;
 }
+

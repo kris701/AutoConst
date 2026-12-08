@@ -17,3 +17,4 @@ export const PermissionsTable = {
 	HelpDesk_Priorities_Write: "helpdesk.priorities.write",
 	HelpDesk_Statistics_Read: "helpdesk.statistics.read",
 }
+
