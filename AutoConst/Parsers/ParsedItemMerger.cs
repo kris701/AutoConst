@@ -1,5 +1,4 @@
 ﻿using AutoConst.Models.Parser;
-using Microsoft.Graph.Models;
 
 namespace AutoConst.Parsers
 {
@@ -28,8 +27,9 @@ namespace AutoConst.Parsers
 					}
 					else
 					{
-						toMerge.Items = toMerge.Items.OrderBy(x => x is ParsedBranch).ToList();
-						roots.Add(toMerge);
+						var cpy = new ParsedBranch(toMerge);
+						cpy.Items = cpy.Items.OrderBy(x => x is ParsedBranch).ToList();
+						roots.Add(cpy);
 					}
 				}
 				else
@@ -49,9 +49,13 @@ namespace AutoConst.Parsers
 					{
 						MergeBranches(branch, subToMerge);
 					}
+					else
+						root.Items.Add(new ParsedBranch(subToMerge));
 				}
-				else if (item is ParsedLeaf)
-					root.Items.Insert(0, item);
+				else if (item is ParsedLeaf leaf)
+				{
+					root.Items.Insert(0, new ParsedLeaf(leaf));
+				}
 			}
 		}
 	}

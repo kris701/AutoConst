@@ -32,6 +32,17 @@
 		}
 
 		/// <summary>
+		/// Copy constructor
+		/// </summary>
+		/// <param name="other"></param>
+		public ParsedLeaf(ParsedLeaf other)
+		{
+			Type = other.Type;
+			Name = other.Name;
+			Value = other.Value;
+		}
+
+		/// <summary>
 		/// Tostring override
 		/// </summary>
 		/// <returns></returns>
@@ -39,5 +50,11 @@
 		{
 			return $"{Type} {Name} = {Value}";
 		}
+
+		/// <summary>
+		/// Clone this item
+		/// </summary>
+		/// <returns></returns>
+		public IParsedItem Clone() => new ParsedLeaf(this);
 	}
 }

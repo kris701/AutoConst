@@ -1,9 +1,11 @@
-﻿namespace AutoConst.Models.Parser
+﻿using ToolsSharp.Interfaces;
+
+namespace AutoConst.Models.Parser
 {
 	/// <summary>
 	/// A general parsed item
 	/// </summary>
-	public interface IParsedItem
+	public interface IParsedItem : IGenericClonable<IParsedItem>
 	{
 		/// <summary>
 		/// Name of the node

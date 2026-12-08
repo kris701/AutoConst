@@ -1,9 +1,6 @@
 ﻿using AutoConst.Models.Parser;
 using AutoConst.Parsers;
 using AutoConst.Producers;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace AutoConst.Tests.Parsers
 {

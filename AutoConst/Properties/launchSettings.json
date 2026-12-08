@@ -2,7 +2,7 @@
   "profiles": {
     "AutoConst": {
       "commandName": "Project",
-      "commandLineArgs": "-w \"C:\\Users\\Kristian\\OneDrive\\Company Work\\Helvion\\Git\\Helvion.CargoBI\" -t **/Helvion.CargoBI.API.Modules/**/Endpoints.cs -p CSharpProducer TypeScriptProducer"
+      "commandLineArgs": "-w \"C:\\Users\\Kristian\\OneDrive\\Company Work\\Helvion\\Git\\Helvion.CargoBI\" -t **/Helvion.CargoBI.API.Modules/**/Endpoints.cs **/Helvion.CargoBI.API.Plugins/**/Endpoints.cs -p CSharpProducer TypeScriptProducer"
     }
   }
 }

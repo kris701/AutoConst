@@ -26,6 +26,18 @@
 		}
 
 		/// <summary>
+		/// Copy constructor
+		/// </summary>
+		/// <param name="other"></param>
+		public ParsedBranch(ParsedBranch other)
+		{
+			Name = other.Name;
+			Items = new List<IParsedItem>();
+			foreach (var item in other.Items)
+				Items.Add(item.Clone());
+		}
+
+		/// <summary>
 		/// Tostring override
 		/// </summary>
 		/// <returns></returns>
@@ -33,5 +45,11 @@
 		{
 			return $"{Name} [{Items.Count} nodes]";
 		}
+
+		/// <summary>
+		/// Clone this item
+		/// </summary>
+		/// <returns></returns>
+		public IParsedItem Clone() => new ParsedBranch(this);
 	}
 }
