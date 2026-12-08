@@ -1,6 +1,6 @@
 ﻿namespace AutoConst.Producers
 {
-	public static class ProducerBuilder
+	internal static class ProducerBuilder
 	{
 		private static readonly Dictionary<string, Func<IProducer>> _producers = new Dictionary<string, Func<IProducer>>()
 		{

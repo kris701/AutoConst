@@ -4,11 +4,25 @@ using System.Text;
 
 namespace AutoConst.Producers
 {
+	/// <summary>
+	/// A producer to create C# files
+	/// </summary>
 	public class CSharpProducer : IProducer
 	{
+		/// <summary>
+		/// Name of the parser
+		/// </summary>
 		public string Name { get; } = "CSharpProducer";
+		/// <summary>
+		/// File extension of the parser
+		/// </summary>
 		public string Extension { get; } = "cs";
 
+		/// <summary>
+		/// Produce files from a list of parsed content
+		/// </summary>
+		/// <param name="items"></param>
+		/// <returns></returns>
 		public List<ResultFile> Produce(List<ParsedBranch> items)
 		{
 			var results = new List<ResultFile>();

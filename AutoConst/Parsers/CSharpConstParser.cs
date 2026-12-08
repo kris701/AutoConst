@@ -3,11 +3,19 @@ using System.Text.RegularExpressions;
 
 namespace AutoConst.Parsers
 {
+	/// <summary>
+	/// Simple C# const file parser.
+	/// </summary>
 	public class CSharpConstParser
 	{
 		private static readonly Regex _constRegex = new Regex("const (.*?) (.*)=(.*);", RegexOptions.Compiled);
 		private static readonly Regex _className = new Regex("static class (.*)", RegexOptions.Compiled);
 
+		/// <summary>
+		/// Given a file, read it and parse it into <seealso cref="IParsedItem"/> nodes
+		/// </summary>
+		/// <param name="file"></param>
+		/// <returns></returns>
 		public List<IParsedItem> ParseFile(string file)
 		{
 			var lines = File.ReadAllLines(file);
